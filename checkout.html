@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - Arome</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:wght@400..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+
+  <main class="checkout">
+    <div class="checkout_wrap">
+
+      <!-- LEFT -->
+      <section class="checkout_left">
+        <div class="brand_row">
+          <a class="brand_checkout" href="index.html">
+            <img src="img/logo.avif" alt="AROME">
+          </a>
+
+          <button class="mini_cart_btn" type="button" id="toggleSummary" aria-label="Toggle order summary">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="mini_badge" id="miniCartCount">0</span>
+          </button>
+        </div>
+
+        <!-- Customer row -->
+        <div class="customer_row">
+          <div class="cust_avatar" id="custAvatar">F</div>
+          <div class="cust_info">
+            <p class="cust_email" id="custEmail">guest@example.com</p>
+            <label class="news_opt">
+              <input type="checkbox" id="newsOpt">
+              Email me with news and offers
+            </label>
+          </div>
+          <button class="cust_more" type="button" aria-label="More">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </button>
+        </div>
+
+        <div class="checkout_block">
+          <h2>Delivery</h2>
+
+          <form id="checkoutForm" novalidate>
+            <div class="field">
+              <label>Country/Region</label>
+              <select id="shipCountry" required>
+                <option value="Bangladesh" selected>Bangladesh</option>
+                <option value="India">India</option>
+                <option value="United States">United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+              </select>
+              <small class="f_err" id="errCountry"></small>
+            </div>
+
+            <div class="field_row">
+              <div class="field">
+                <label>First name (optional)</label>
+                <input type="text" id="firstName" placeholder="First name (optional)">
+              </div>
+              <div class="field">
+                <label>Last name</label>
+                <input type="text" id="lastName" placeholder="Last name" required>
+                <small class="f_err" id="errLast"></small>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Address</label>
+              <input type="text" id="address" placeholder="Address" required>
+              <small class="f_err" id="errAddress"></small>
+            </div>
+
+            <div class="field">
+              <label>Apartment, suite, etc. (optional)</label>
+              <input type="text" id="apartment" placeholder="Apartment, suite, etc. (optional)">
+            </div>
+
+            <div class="field_row">
+              <div class="field">
+                <label>City</label>
+                <input type="text" id="city" placeholder="City" required>
+                <small class="f_err" id="errCity"></small>
+              </div>
+              <div class="field">
+                <label>Postal code (optional)</label>
+                <input type="text" id="postal" placeholder="Postal code (optional)">
+              </div>
+            </div>
+
+            <a class="saved_addr" href="account.html">Use a saved address</a>
+
+            <!-- Shipping method -->
+            <div class="checkout_block mt24">
+              <h2>Shipping method</h2>
+
+              <div class="ship_box">
+                <label class="ship_option">
+                  <input type="radio" name="shipping" value="10.79" checked>
+                  <span class="ship_name">Standard Shipping</span>
+                  <span class="ship_price">$10.79</span>
+                </label>
+
+                <label class="ship_option">
+                  <input type="radio" name="shipping" value="19.99">
+                  <span class="ship_name">Express Shipping</span>
+                  <span class="ship_price">$19.99</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Payment -->
+            <div class="checkout_block mt24">
+              <h2>Payment</h2>
+              <p class="muted">All transactions are secure and encrypted.</p>
+
+              <div class="pay_box">
+                <label class="pay_option is-active" data-pay="card">
+                  <span class="pay_left">
+                    <input type="radio" name="payment" value="card" checked>
+                    <span>Credit card</span>
+                  </span>
+                  <span class="pay_badge">B</span>
+                </label>
+
+                <div class="pay_card" id="cardFields">
+                  <div class="field">
+                    <input type="text" id="cardNumber" placeholder="Card number">
+                    <i class="fa-solid fa-lock field_icon"></i>
+                  </div>
+
+                  <div class="field_row">
+                    <div class="field">
+                      <input type="text" id="expDate" placeholder="Expiration date (MM / YY)">
+                    </div>
+                    <div class="field">
+                      <input type="text" id="secCode" placeholder="Security code">
+                      <i class="fa-regular fa-circle-question field_icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <input type="text" id="nameOnCard" placeholder="Name on card">
+                  </div>
+
+                  <label class="bill_opt">
+                    <input type="checkbox" id="sameBilling" checked>
+                    Use shipping address as billing address
+                  </label>
+                </div>
+
+                <label class="pay_option" data-pay="cod">
+                  <span class="pay_left">
+                    <input type="radio" name="payment" value="cod">
+                    <span>Cash on Delivery (COD)</span>
+                  </span>
+                </label>
+              </div>
+
+              <button class="pay_now" type="submit" id="payNowBtn">Pay now</button>
+              <small class="f_err mt8" id="errCheckout"></small>
+            </div>
+          </form>
+        </div>
+
+        <footer class="checkout_footer">
+          <small>All rights reserved Arome</small>
+        </footer>
+      </section>
+
+      <!-- RIGHT -->
+      <aside class="checkout_right" id="orderSummary">
+        <div class="summary_inner">
+          <div class="summary_items" id="summaryItems"></div>
+
+          <div class="summary_lines">
+            <div class="line">
+              <span>Subtotal</span>
+              <strong id="sumSubtotal">$0.00</strong>
+            </div>
+            <div class="line">
+              <span>Shipping</span>
+              <strong id="sumShipping">$0.00</strong>
+            </div>
+            <div class="line">
+              <span>Estimated taxes</span>
+              <strong id="sumTax">$0.00</strong>
+            </div>
+          </div>
+
+          <div class="summary_total">
+            <div class="t_left">
+              <h4>Total</h4>
+            </div>
+            <div class="t_right">
+              <small>USD</small>
+              <strong id="sumTotal">$0.00</strong>
+            </div>
+          </div>
+
+          <div class="empty_note d-none" id="emptyNote">
+            <p>Your cart is empty.</p>
+            <a href="index.html">Continue shopping</a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
